@@ -31,10 +31,10 @@ def step_impl(context,selection):
     
 
 
-@given(u'I select the date')
-def step_impl(context):
+@given(u'I write the "{date}"')
+def step_impl(context,date):
     input = context.driver.find_element(By.XPATH, f'//input[@type="date"]')
-    input.send_keys("26-03-2026")
+    input.send_keys(date)
     sleep(3)
 
 
