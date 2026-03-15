@@ -2,7 +2,8 @@ from behave import given,then, when
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from time import sleep
-from behave.api.pending_step import StepNotImplementedError
+from pages.Form import Form
+
 
 @given(u'Go to the url "{url}"')
 def step_impl(context,url):
@@ -19,11 +20,9 @@ def step_impl(context,selection):
 
 @given(u'I write "{name}"')
 def step_impl(context, name):
-   input = context.driver.find_element(By.XPATH, '//*[@id="mG61Hd"]/div[2]/div/div[2]/div[2]/div/div/div[2]/div/div[1]/div[2]/textarea')
-   input.send_keys(name)
-   sleep(3)
+   Form.input_name(context).send_keys(name) #Uso de POM y Factory
 
-@given(u'I select de checkbox "{selection}"')
+@given(u'I select the checkbox "{selection}"')
 def step_impl(context,selection):
     checkbox = context.driver.find_element(By.XPATH,f'//div[@role="checkbox" and @aria-label="{selection}"]')
     checkbox.click()
