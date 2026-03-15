@@ -1,2 +1,6 @@
 #virtual environment
 venv/
+
+#pycahe
+__pycache__/
+*.pyc
