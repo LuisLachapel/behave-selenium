@@ -17,6 +17,13 @@ def step_impl(context,selection):
    radio_button.click()
    sleep(3)
 
+@given(u'I check if the fields exist')
+def step_impl(context):
+    for row in context.table:
+        field = row['fields']
+        assert Form.heading(context,field).is_displayed(), f"the field {field} not found"
+
+
 
 @given(u'I write "{name}"')
 def step_impl(context, name):
@@ -30,7 +37,7 @@ def step_impl(context,selection):
     
 
 
-@given(u'I write the "{date}"')
+@given(u'I select the "{date}"')
 def step_impl(context,date):
     input = context.driver.find_element(By.XPATH, f'//input[@type="date"]')
     input.send_keys(date)

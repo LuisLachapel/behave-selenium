@@ -1,6 +1,7 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import NoSuchElementException
 
 
 class Factory:
@@ -19,3 +20,6 @@ class Factory:
         except TimeoutException:
             #si pasa del tiempo de espera lanza el assert
             assert False, f"Element not visible: {element}"
+
+        except NoSuchElementException:
+            assert False, f"Element not found {element}"
