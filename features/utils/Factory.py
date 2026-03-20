@@ -23,3 +23,9 @@ class Factory:
 
         except NoSuchElementException:
             assert False, f"Element not found {element}"
+    
+    @staticmethod
+    def alert(context, timeout=10):
+        wait = WebDriverWait(context.driver,timeout)
+        alert = wait.until(EC.alert_is_present())
+        return alert

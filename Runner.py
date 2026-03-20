@@ -8,4 +8,4 @@ def run_behave_tests(tags=None):
     sys.exit(behave_main(command))
 
 if __name__ == '__main__':
-    run_behave_tests(tags='@test_dragAnDrop')
+    run_behave_tests(tags='@demoblazeTest2')

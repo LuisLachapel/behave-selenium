@@ -1,5 +1,4 @@
 from behave import given, when, then
-from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains
 from pages.GlobalSQA import page_DragAndDrop as Drag
 from time import sleep
