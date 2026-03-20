@@ -43,3 +43,9 @@ Feature: DemBlaze test
     |Nexus 6            |
     |Iphone 6 32gb      |
     |Samsung galaxy s7  |
+
+    @demoblazeTest3
+    Scenario: Validate image download
+        Given go to the page demo blaze "https://www.demoblaze.com/"
+        And download the image
+

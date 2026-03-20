@@ -14,6 +14,8 @@ class DemoBlaze:
     MENU_LINK = '//a[text()="%s"]'
     PRODUCT_PRICE_CART = '//td[text()="%s"]/following-sibling::td[text()="%s"]'
     BUY_BUTTON = '//button[text()="%s"]'
+    FIELD_CHECKOUT = '//label[text()="%s"]/following-sibling::input'
+    THANKS_MESSAGE = '//h2[text()="%s"]'
 
     @staticmethod
     def product_card(context, product_title, product_price):
@@ -66,4 +68,14 @@ class DemoBlaze:
     def purchase_button(context,name):
         locator = (By.XPATH,DemoBlaze.BUY_BUTTON % name)
         return Factory.findElement(context, locator,10)
+    
+    @staticmethod
+    def field_checkout(context,field):
+        locator = (By.XPATH,DemoBlaze.FIELD_CHECKOUT % field)
+        return Factory.findElement(context,locator,10)
+    
+    @staticmethod
+    def thanks_message(context, message):
+        locator = (By.XPATH,DemoBlaze.THANKS_MESSAGE % message)
+        return Factory.findElement(context,locator,10)
         
