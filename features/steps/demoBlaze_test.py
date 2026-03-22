@@ -1,6 +1,7 @@
 from pages.DemoBlaze.Home_DemoBlaze import DemoBlaze
-from behave import given, then, when, step
 from selenium.webdriver.common.action_chains import ActionChains
+from behave import given, then, when, step
+from utils.General import GeneralUtilities
 from selenium.webdriver.common.by import By
 from time import sleep
 from datetime import date
@@ -67,11 +68,7 @@ def step_impl(context):
         field = row['field']
         data = row['data']
         input = DemoBlaze.field_checkout(context,field)
-        actions = ActionChains(context.driver)
-        actions.click(input)
-        for char in data:
-            actions.send_keys(char).pause(0.2)
-            actions.perform()
+        GeneralUtilities.enter_text_gradually(context,input,data)
         
 
 

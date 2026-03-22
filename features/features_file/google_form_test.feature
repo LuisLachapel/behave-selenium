@@ -18,3 +18,17 @@ Scenario: Validate the successful submission of the Form
     And I Add a comment "Todos piperos"
     When I press "Enviar"
     Then I confirmed that the message was sent
+
+
+    
+@google_form_test2
+Scenario: delete the error message in the field
+  Given Go to the url "https://forms.gle/QvxAsPVGgAFegqTK9"
+  And I check if the fields exist
+     |fields                            |
+     |¿Quiénes asistirán?               |
+  And enter the text "Hola Pedro"
+  And clear the entered text
+  Then enter the text "Hola Peter"
+
+

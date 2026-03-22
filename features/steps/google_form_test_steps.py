@@ -1,6 +1,7 @@
-from behave import given,then, when
+from behave import given,then, when, step
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from utils.General import GeneralUtilities
 from time import sleep
 from pages.Form import Form
 
@@ -8,7 +9,7 @@ from pages.Form import Form
 @given(u'Go to the url "{url}"')
 def step_impl(context,url):
     context.driver.get(url)
-    sleep(3)
+    
 
 
 @given(u'I select "{selection}"')
@@ -60,3 +61,20 @@ def step_impl(context):
 @then(u'I confirmed that the message was sent')
 def step_impl(context):
     pass
+
+
+#@google_form_test2
+@step(u'enter the text "{text}"')
+def step_impl(context,text):
+    Form.input_name(context).send_keys(text)
+    
+
+@step(u'clear the entered text')
+def step_impl(context):
+    input = Form.input_name(context)
+    GeneralUtilities.clear_text_gradually(context,input)
+
+@then(u'enter the text "{text}"')
+def step_impl(context, text):
+    Form.input_name(context).send_keys(text)
+    
