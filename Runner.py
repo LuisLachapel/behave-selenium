@@ -8,4 +8,4 @@ def run_behave_tests(tags=None):
     sys.exit(behave_main(command))
 
 if __name__ == '__main__':
-    run_behave_tests(tags='@google_form_test2')
+    run_behave_tests(tags='@CentycTest')

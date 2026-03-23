@@ -1,5 +1,7 @@
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.action_chains import ActionChains
+from typing import List
+from selenium.webdriver.remote.webdriver import WebElement
 import random
 
 class GeneralUtilities:
@@ -28,3 +30,12 @@ class GeneralUtilities:
             action.perform()
         except Exception as e:
             assert False, f"Error ocurrido eliminando el texto en su campo {e}"
+
+    @staticmethod
+    def create_list_web_element_text(list: List[WebElement]):
+        newList = []
+        for webElement in list:
+            elementText = webElement.text
+            newList.append(elementText)
+            
+        return newList

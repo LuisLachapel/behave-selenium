@@ -24,6 +24,18 @@ class Factory:
         except NoSuchElementException:
             assert False, f"Element not found {element}"
     
+
+    @staticmethod
+    def find_Web_Element_List(context, element, max_wait_time):
+        try:
+            elements = WebDriverWait(context.driver,max_wait_time).until(
+                EC.presence_of_all_elements_located(element)
+            )
+            return elements
+        except TimeoutException :
+            assert False, f"The element list is empty: {elements}"
+    
+    
     @staticmethod
     def alert(context, timeout=10):
         wait = WebDriverWait(context.driver,timeout)
